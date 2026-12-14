@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Owl and the Grasshopper - Children's Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="index.js" defer></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #FFDEE9, #B5FFFC);
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .story-image {
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .progress-container {
+            cursor: pointer;
+        }
+        .progress-bar {
+            transition: width 0.1s linear;
+        }
+        .audio-controls {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans">
+<header class="bg-gradient-to-r from-yellow-400 via-red-300 to-blue-400 p-6 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-white flex items-center space-x-2">
+            <span class="inline-block bg-white text-blue-500 px-4 py-2 rounded-full shadow-lg animate-bounce">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-green-500">
+                    The Owl and the Grasshopper Story
+                </span>
+            </span>
+        </h1>
+        <nav>
+            <ul class="flex space-x-6">
+                <li>
+                    <a href="index.html" class="text-lg font-semibold text-white hover:underline hover:scale-110 transition-transform">
+                        Home
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+<section class="text-center p-8 bg-gradient-to-r from-blue-200 to-green-200 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold mb-4">Welcome to the World of Children's Stories</h2>
+    <p class="text-lg">Discover the most beautiful and fun stories for kids</p>
+</section>
+
+<main class="container mx-auto my-8 p-4">
+    <article class="bg-white rounded-lg shadow-md p-6 fade-in max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 id="storyTitle" class="text-3xl font-bold text-blue-600">The Owl and the Grasshopper</h1>
+            <button class="lang-switch p-2 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors" 
+                    onclick="toggleLang()" title="Switch Language">🌐</button>
+        </div>
+        
+        <div class="mb-6 text-center">
+            <img id="storyImage" 
+                 class="mx-auto rounded-lg shadow-lg w-full max-w-md h-auto object-cover" 
+                 src="https://moonzia.com/wp-content/uploads/2025/01/the-owl-and-the-grasshopper-min.jpg" 
+                 alt="The Owl and the Grasshopper">
+        </div>
+        
+        <div id="storyContent" class="text-gray-700 text-lg leading-relaxed mb-6 text-center" lang="en"></div>
+        
+        <div class="flex justify-between items-center mb-6">
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="prevPage()">Prev</button>
+            <span id="pageIndicator" class="text-gray-600">1 / 11</span>
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="nextPage()">Next</button>
+        </div>
+        
+        <!-- عناصر التحكم في الصوت المضافة -->
+        <div class="audio-controls flex flex-col items-center mt-4">
+            <div class="progress-container w-full max-w-md bg-gray-200 rounded-full h-2.5 mb-2">
+                <div id="audioProgress" class="progress-bar bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+            <div class="time-display flex justify-between w-full max-w-md text-sm text-gray-600 mb-2">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+            <div class="advanced-controls flex items-center space-x-4">
+                <button id="repeatBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Repeat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </button>
+                <button id="volumeBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Volume">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" />
+                    </svg>
+                </button>
+                <div id="volumeSlider" class="hidden w-24">
+                    <input type="range" min="0" max="1" step="0.01" value="1" class="w-full">
+                </div>
+                <button id="speedBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Playback Speed">
+                    <span class="text-sm font-medium">1x</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="flex justify-center space-x-4 mt-4">
+            <button class="audio-btn bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition-colors flex items-center" 
+                    onclick="toggleAudio()">
+                🔊 <span id="audioBtnText" class="mr-2"> Play Narration</span>
+            </button>
+            <button class="interact-btn bg-purple-500 text-white py-2 px-4 rounded hover:bg-purple-600 transition-colors flex items-center" 
+                    onclick="interactAction()">
+                <span class="interact-emoji" id="interactEmoji">🐰</span> 
+                <span class="mr-2">Touch the rabbit!</span>
+            </button>
+            <button class="favorite-btn bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600 transition-colors"
+                    onclick="addToFavorites('The Owl and the Grasshopper', 'star-tales.html')">
+                Add to Favorites ⭐
+            </button>
+        </div>
+    </article>
+</main>
+
+<footer class="bg-green-500 text-white p-4 text-center">
+    <p>© 2025 Children's Stories. All rights reserved.</p>
+</footer>
+
+<audio id="narration"></audio>
+
+<script>
+    const storyData = {
+        title: { ar: 'البومة وصرصور الحقل', en: 'The Owl and the Grasshopper' },
+        images: [
+            'https://moonzia.com/wp-content/uploads/2025/01/owls-wake-up-at-night-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/owls-wake-up-at-night-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/grasshopper-bothers-owl-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/grasshopper-dont-pay-attention-to-owl-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/grasshopper-dont-pay-attention-to-owl-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/owl-tricks-grasshopper-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/owl-tricks-grasshopper-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/owl-tricks-grasshopper-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/owl-eats-grasshopper-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/owl-sleeps-in-quiet-768x768.jpeg',
+            'https://moonzia.com/wp-content/uploads/2025/01/owl-sleeps-in-quiet-768x768.jpeg'
+        ],
+        narration: {
+            ar: 'assets/story6_narration.mp3',
+            en: 'assets/story6_narration_en.mp3'
+        },
+        interactEmoji: '🐰',
+        pages: {
+           ar: [
+    'قبل أن نبدأ هذه القصة المضحكة، دعونا نتعلم قليلًا عن البوم. على عكس البشر، تنام البوم عادة خلال النهار وتستيقظ في الليل. تترك أعشاشها عندما يحل الظلام وتصدر صوت "هوو هوو" أثناء البحث عن الحشرات والضفادع والفئران.',
+    'الآن بعدما عرفنا كيف تعيش البوم، هيا نبدأ!',
+    'كان يا مكان، كان هناك بومة عجوز تعيش في شجرة، وكانت بومة غاضبة. كانت تكره أن يزعجها أحد أثناء نومها في الصباح. في إحدى ظهر أيام الصيف المشمسة، وبينما كانت تغط في نوم عميق داخل منزلها المجوف في الشجرة، أيقظها صوت فجأة. كان صوت صرصور الحقل يغني بسعادة. وعلى الرغم من أن الموسيقى كانت جميلة، إلا أنها أزعجت البومة العجوز.',
+    'نظرت البومة من فتحة الشجرة ورأت الصرصور، وكان جسده الصغير يهتز بينما يغني بصوت عالٍ. صاحت البومة بصوت خشن: "توقف عن هذا! كن مهذبًا ودع بومة عجوزة ترتاح!"',
+    'توقف الصرصور عن الغناء للحظة، ثم قال: "يمكنني أن أغني أينما أريد، ولا يستطيع أحد أن يمنعني!" ثم بدأ الصرصور يغني مرة أخرى، وبصوت أعلى من قبل.',
+    'عرفت البومة أنه لا فائدة من الجدال مع الحشرة. كان الوقت نهارًا، وعيناها اللتان ترى جيدًا في الليل لم تكونا تساعدانها كثيرًا في ضوء الشمس. فكرت في حيلة ذكية.',
+    'قالت البومة بنعومة: "يا صديقي الصغير، أظن أنني الآن استيقظت تمامًا، وقد استمتعت حقًا بموسيقاك. سأجلس هنا وأستمع إليك. أتذكر أن لدي بعض العصير الحلو المخزن في عشي. أعتقد أنه بعد أن تتذوق هذا العصير، سيصبح غناؤك أجمل من أي صرصور آخر. ما رأيك أن تأتي وتجربه؟"',
+    'شعر الصرصور بسعادة كبيرة ولم يصدق نفسه. فكرة أن يصبح أفضل صرصور مغنٍ كانت مغرية للغاية. فقفز بضع قفزات كبيرة حتى وصل إلى عش البومة.',
+    'داخل الشجرة المجوفة، كان الجو مظلمًا، لكن البومة كانت ترى الصرصور بوضوح الآن. بحركة سريعة وهادئة، أمسكت الحشرة المدهوشة بمنقارها.',
+    'تمتمت البومة لنفسها قبل أن تعود إلى نومها بسلام: "آمل أن يتعلم ألا يصدق كل شيء جميل يقوله له الآخرون."',
+    'العبرة: لا تصدق كل شيء جميل يقوله لك الآخرون.'
+]
+,
+            en: [
+                'Before we start this funny story, let’s learn a little about owls. Unlike people, owls usually sleep during the day and wake up at night. They leave their nests when it’s dark and hoot as they hunt for bugs, frogs, and mice.',
+                'Now we know how owls live, let’s begin!',
+                'Once upon a time, there lived an old owl who was grumpy. He hated it when anything bothered him while he was sleeping in the morning. One sunny afternoon, while he was sleeping soundly in his hollow tree home, he was suddenly woken up by a sound. It was the happy chirping of a grasshopper. Even though the music was pretty, it annoyed the old owl.',
+                'He looked out of the hole in the tree and saw the grasshopper, whose tiny body was shaking as it sang loudly. “Stop that!” the owl shouted, his voice rough. “Be polite and let an old owl rest!”',
+                'The grasshopper stopped singing for a moment, then said, “I can sing wherever I want, and no one can stop me!” Then the grasshopper started chirping again, even louder than before.',
+                'The owl knew it was useless to argue with the bug. It was daytime, and his eyes, which were very good at night, didn’t see well in the sunlight. He thought of a clever trick.',
+                '“My dear cricket,” he said softly, “I think I’m fully awake now, and I really enjoyed your music. I will sit here and listen to you. I remember having some sweet juice stored in this nest. I think that after you taste this juice, your chirping will be better than any other grasshopper’s. Why don’t you come in and try it?”',
+                'The grasshopper was very happy and could hardly believe the owl. The idea of being the best-singing grasshopper was too good to miss. With a few big jumps, he reached the owl’s nest.',
+                'Inside the hollow tree, it was dark. But the owl could see the grasshopper perfectly now. With a quick, quiet move, he grabbed the surprised bug in his beak.',
+                '“I hope he learns not to believe every nice thing someone says,” the owl mumbled to himself before going back to sleep peacefully.',
+                '“Moral:” Do not believe every nice thing someone says.'
+
+            ]
+        }
+    };
+
+    let lang = 'en';
+    let page = 0;
+    let isRepeat = false;
+    let playbackRates = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    let currentRateIndex = 2; // Starts at 1x
+
+    function renderStory() {
+        document.getElementById('storyTitle').textContent = storyData.title[lang];
+        document.getElementById('storyContent').textContent = storyData.pages[lang][page];
+        document.getElementById('storyImage').src = storyData.images[page];
+        document.getElementById('storyContent').setAttribute('lang', lang);
+        document.getElementById('pageIndicator').textContent = (page+1) + ' / ' + storyData.pages[lang].length;
+        document.getElementById('narration').src = storyData.narration[lang];
+        document.getElementById('interactEmoji').textContent = storyData.interactEmoji;
+        document.querySelectorAll('.story-nav-btn')[0].disabled = (page === 0);
+        document.querySelectorAll('.story-nav-btn')[1].disabled = (page === storyData.pages[lang].length-1);
+        
+        // Load the new audio
+        const audio = document.getElementById('narration');
+        audio.load();
+        updateAudioProgress();
+    }
+
+    function nextPage() {
+        if(page < storyData.pages[lang].length-1) { 
+            page++; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function prevPage() {
+        if(page > 0) { 
+            page--; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        page = 0;
+        renderStory();
+        stopAudio();
+    }
+
+    function toggleAudio() {
+        const audio = document.getElementById('narration');
+        const btnText = document.getElementById('audioBtnText');
+        if (audio.paused) {
+            audio.play();
+            btnText.textContent = (lang === 'ar') ? 'إيقاف السرد' : 'Stop Narration';
+        } else {
+            audio.pause();
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        }
+        audio.onended = () => {
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        };
+    }
+
+    function stopAudio() {
+        const audio = document.getElementById('narration');
+        audio.pause();
+        audio.currentTime = 0;
+        document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+    }
+
+    function interactAction() {
+        const emoji = document.getElementById('interactEmoji');
+        emoji.style.transition = 'transform 0.4s cubic-bezier(.42,1.5,.58,1)';
+        emoji.style.transform = 'translateY(-18px) scale(1.3) rotate(-10deg)';
+        setTimeout(() => {
+            emoji.style.transform = '';
+        }, 400);
+    }
+
+    function addToFavorites(title, url) {
+        const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        const story = { title, url };
+
+        if (!favorites.some(fav => fav.title === title)) {
+            favorites.push(story);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            alert('The story has been added to favorites successfully!');
+        } else {
+            alert('The story is already in favorites.');
+        }
+    }
+
+    function updateAudioProgress() {
+        const audio = document.getElementById('narration');
+        const progressBar = document.getElementById('audioProgress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        
+        if (audio.duration) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = percent + '%';
+            
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+            durationEl.textContent = formatTime(audio.duration);
+        }
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function setupAudioControls() {
+        const audio = document.getElementById('narration');
+        const progressContainer = document.querySelector('.progress-container');
+        const repeatBtn = document.getElementById('repeatBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const speedBtn = document.getElementById('speedBtn');
+        
+        // Click to seek
+        progressContainer.addEventListener('click', (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const pos = (e.pageX - rect.left) / rect.width;
+            audio.currentTime = pos * audio.duration;
+        });
+        
+        // Repeat toggle
+        repeatBtn.addEventListener('click', () => {
+            isRepeat = !isRepeat;
+            repeatBtn.classList.toggle('text-blue-600', isRepeat);
+            repeatBtn.classList.toggle('text-gray-700', !isRepeat);
+        });
+        
+        // Volume control
+        volumeBtn.addEventListener('click', () => {
+            volumeSlider.classList.toggle('hidden');
+        });
+        
+        volumeSlider.querySelector('input').addEventListener('input', (e) => {
+            audio.volume = e.target.value;
+            volumeBtn.innerHTML = e.target.value == 0 ? 
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>' :
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" /></svg>';
+        });
+        
+        // Playback speed
+        speedBtn.addEventListener('click', () => {
+            currentRateIndex = (currentRateIndex + 1) % playbackRates.length;
+            const rate = playbackRates[currentRateIndex];
+            audio.playbackRate = rate;
+            speedBtn.innerHTML = `<span class="text-sm font-medium">${rate}x</span>`;
+        });
+        
+        // Update progress bar regularly
+        audio.addEventListener('timeupdate', updateAudioProgress);
+        
+        audio.addEventListener('ended', () => {
+            if (isRepeat) {
+                audio.currentTime = 0;
+                audio.play();
+            } else {
+                document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+            }
+        });
+        
+        audio.addEventListener('loadedmetadata', () => {
+            updateAudioProgress();
+        });
+    }
+
+    // Add scroll animation
+    const fadeIns = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    });
+    fadeIns.forEach((fadeIn) => {
+        observer.observe(fadeIn);
+    });
+
+    // Initialize the story and audio controls
+    document.addEventListener('DOMContentLoaded', () => {
+        renderStory();
+        setupAudioControls();
+    });
+</script>
+</body>
+</html>

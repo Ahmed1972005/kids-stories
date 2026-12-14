@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lion and the Mouse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #f0f8ff, #e6e6fa);
+      font-family: 'Cairo', sans-serif;
+    }
+    header {
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+    }
+    section {
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    img {
+      max-height: 200px;
+    }
+  </style>
+</head>
+<body class="bg-blue-50 font-sans">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-yellow-400 via-red-300 to-blue-400 p-6 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-white flex items-center space-x-2">
+        <span class="inline-block bg-white text-blue-500 px-4 py-2 rounded-full shadow-lg animate-bounce">
+
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-green-500">
+          Short Stories
+        </span>
+      </h1>
+
+      <nav>
+        <ul class="flex space-x-6">
+          <li>
+            <a href="index.html" class="text-lg font-semibold text-white hover:underline hover:scale-110 transition-transform">
+              Home
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto my-8">
+    <section class="bg-white p-8 rounded-lg shadow-lg">
+      <h2 class="text-3xl font-bold mb-4">The Lion and the Mouse</h2>
+      <img src="https://img.freepik.com/free-vector/lion-nature_1308-26218.jpg?ga=GA1.1.89746242.1737155142&semt=ais_incoming" class="w-30 h-30 animate-spin-slow">
+      <p class="text-lg text-gray-700 mb-4">
+        One day, the mighty lion, king of the jungle, was sleeping peacefully under a big tree. Suddenly, a small mouse began running across his body, waking him up.
+      </p>
+      <p class="text-lg text-gray-700 mb-4">
+        The lion caught the mouse with his giant paw and was about to eat him. The mouse pleaded, “Please, O King of the Jungle, let me go, and one day I will repay your kindness.” The lion laughed but decided to let the mouse go.
+      </p>
+      <img src="https://img.freepik.com/free-vector/happy-mouse-holding-gold_1308-88945.jpg?ga=GA1.1.89746242.1737155142&semt=ais_incoming" class="w-30 h-30 animate-spin-slow">
+
+      <p class="text-lg text-gray-700 mb-4">
+        A few days later, the lion was caught in a hunter’s net and couldn’t escape. Hearing his roars, the little mouse came and started gnawing the ropes with his sharp teeth until the lion was free.
+      </p>
+      <p class="text-lg font-semibold text-gray-800">Moral: Even the smallest creature can help in a big way.</p>
+    </section>
+
+    <div class="mt-6 text-center">
+      <a href="index.html" class="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600">Back to Home</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-500 text-white p-4 mt-8">
+    <div class="container mx-auto text-center">
+      <p>© 2025 Children's Stories. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I’m a Baby Bat - Children's Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="index.js" defer></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #FFDEE9, #B5FFFC);
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .story-image {
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .progress-container {
+            cursor: pointer;
+        }
+        .progress-bar {
+            transition: width 0.1s linear;
+        }
+        .audio-controls {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans">
+<header class="bg-gradient-to-r from-yellow-400 via-red-300 to-blue-400 p-6 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-white flex items-center space-x-2">
+            <span class="inline-block bg-white text-blue-500 px-4 py-2 rounded-full shadow-lg animate-bounce">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-green-500">
+                    I’m a Baby Bat Story
+                </span>
+            </span>
+        </h1>
+        <nav>
+            <ul class="flex space-x-6">
+                <li>
+                    <a href="index.html" class="text-lg font-semibold text-white hover:underline hover:scale-110 transition-transform">
+                        Home
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+<section class="text-center p-8 bg-gradient-to-r from-blue-200 to-green-200 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold mb-4">Welcome to the World of Children's Stories</h2>
+    <p class="text-lg">Discover the most beautiful and fun stories for kids</p>
+</section>
+
+<main class="container mx-auto my-8 p-4">
+    <article class="bg-white rounded-lg shadow-md p-6 fade-in max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 id="storyTitle" class="text-3xl font-bold text-yellow-600">I’m a Baby Bat</h1>
+            <button class="lang-switch p-2 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors" 
+                    onclick="toggleLang()" title="Switch Language">🌐</button>
+        </div>
+        
+        <div class="mb-6 text-center">
+            <img id="storyImage" 
+                 class="mx-auto rounded-lg shadow-lg w-full max-w-md h-auto object-cover" 
+                 src="https://moonzia.com/wp-content/uploads/2023/10/Im-a-baby-bat-stroy.jpg" 
+                 alt="I’m a Baby Bat">
+        </div>
+        
+        <div id="storyContent" class="text-gray-700 text-lg leading-relaxed mb-6 text-center" lang="en"></div>
+        
+        <div class="flex justify-between items-center mb-6">
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="prevPage()">Prev</button>
+            <span id="pageIndicator" class="text-gray-600">1 / 14</span>
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="nextPage()">Next</button>
+        </div>
+        
+        <!-- عناصر التحكم في الصوت المضافة -->
+        <div class="audio-controls flex flex-col items-center mt-4">
+            <div class="progress-container w-full max-w-md bg-gray-200 rounded-full h-2.5 mb-2">
+                <div id="audioProgress" class="progress-bar bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+            <div class="time-display flex justify-between w-full max-w-md text-sm text-gray-600 mb-2">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+            <div class="advanced-controls flex items-center space-x-4">
+                <button id="repeatBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Repeat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </button>
+                <button id="volumeBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Volume">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" />
+                    </svg>
+                </button>
+                <div id="volumeSlider" class="hidden w-24">
+                    <input type="range" min="0" max="1" step="0.01" value="1" class="w-full">
+                </div>
+                <button id="speedBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Playback Speed">
+                    <span class="text-sm font-medium">1x</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="flex justify-center space-x-4 mt-4">
+            <button class="audio-btn bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition-colors flex items-center" 
+                    onclick="toggleAudio()">
+                🔊 <span id="audioBtnText" class="mr-2"> Play Narration</span>
+            </button>
+            <button class="interact-btn bg-purple-500 text-white py-2 px-4 rounded hover:bg-purple-600 transition-colors flex items-center" 
+                    onclick="interactAction()">
+                <span class="interact-emoji" id="interactEmoji">🐰</span> 
+                <span class="mr-2">Touch the rabbit!</span>
+            </button>
+            <button class="favorite-btn bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600 transition-colors"
+                    onclick="addToFavorites('I’m a Baby Bat', 'magic-stories.html')">
+                Add to Favorites ⭐
+            </button>
+        </div>
+    </article>
+</main>
+
+<footer class="bg-green-500 text-white p-4 text-center">
+    <p>© 2025 Children's Stories. All rights reserved.</p>
+</footer>
+
+<audio id="narration"></audio>
+
+<script>
+    const storyData = {
+        title: { ar: 'أنا خفاش صغير', en: 'I’m a Baby Bat' },
+        images: [
+            'https://moonzia.com/wp-content/uploads/2023/10/Im-a-baby-bat-stroy.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/little-cute-bat-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/little-cute-bat-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/little-bat-flying-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/little-bat-flying-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/little-bat-flying-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/bats-eat-bugs-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/bats-sleep-upside-down-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/bats-sleep-upside-down-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/bats-sleep-upside-down-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/bats-live-in-groups-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/bats-live-in-groups-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/bats-live-in-groups-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2023/10/bats-live-in-groups-768x768.jpg'
+        ],
+        narration: {
+            ar: 'assets/story5_narration.mp3',
+            en: 'assets/story5_narration_en.mp3'
+        },
+        interactEmoji: '🐰',
+        pages: {
+           ar: [
+    "مرحبًا! أنا خفاش صغير! ربما رأيتني أطير في السماء! لكن قد لا تصدق ذلك… أنا لست طائرًا! صحيح أنني أطير وأحب الطيران، لكنني في الحقيقة ثديي، ولا أملك أي ريش!",
+    "من بين جميع الثدييات في العالم، نحن الخفافيش فقط من يمكنه الطيران! أليس هذا رائعًا؟ وكغيرنا من الثدييات، أجسامنا مغطاة بالشعر!",
+    "لكن على عكس باقي الثدييات، نحن الخفافيش لدينا أجنحة! أجنحة كبيرة تبدو كأنها جلد رقيق! في الحقيقة، نحن نملك أذرعًا وأصابع طويلة، وأجنحتنا هي الجلد الممتد بين أذرعنا وأجسامنا!",
+    "هناك الكثير من الأشياء المدهشة عنّا والتي ستتفاجأ لو أخبرتك بها! مثلًا، عيوننا نحن الخفافيش تختلف عن عيونكم أنتم البشر! هل كنت تعلم ذلك؟ لا، لم تكن تعلم! بدلاً من أعيننا، نحن نستخدم أنوفنا وآذاننا لنعرف طريقنا!",
+    "هل تسأل كيف؟ نحن نصدر أصواتًا عالية بأنوفنا وأفواهنا، ثم تصطدم هذه الأصوات بالأشياء من حولنا وتعود إلينا مرة أخرى.",
+    "ومن خلال سماع هذا الصدى، نستطيع معرفة حجم الشيء الذي أمامنا ومدى بُعده عنّا. بهذه الطريقة، نجد طريقنا ونتحرك دون أن نصطدم بأي شيء!",
+    "ونحن الخفافيش نبحث عن طعامنا بنفس الطريقة! هل تصدق ذلك؟ أخبرني، هل تعرف ماذا نأكل؟ حسنًا، الأمر واضح! الحشرات! نحن نأكل الحشرات! وبالطبع هناك بعض الخفافيش تأكل الفاكهة. هذه الخفافيش تساعد في تلقيح النباتات وجعل الأشجار خضراء في كل مكان!",
+    "نحن نذهب تقريبًا إلى كل مكان! من الجبال والسهول والغابات إلى القرى والمدن! وفي الليل، عندما تخرج الحشرات، نخرج نحن أيضًا من بيوتنا ونتناول وجبة لذيذة من الحشرات!",
+    "وفي النهار، نذهب إلى الكهوف أو الشقوق أو أي مكان مظلم يمكننا أن نستريح فيه وننام! نحن في الأساس ننام أثناء النهار ونبقى مستيقظين في الليل!",
+    "أعتقد أنك تظن أن طريقة نومنا مضحكة أيضًا! لأننا نتعلق بالسقف أو بأغصان الأشجار بأقدامنا وننام رأسًا على عقب! أنا متأكد أنك لم ترَ أي حيوان ينام مثلنا!",
+    "وعندما يأتي الشتاء ويصبح الجو باردًا، تختفي الحشرات! لا نعرف إلى أين تذهب! بعض الخفافيش تهاجر إلى أماكن دافئة للبحث عن الطعام!",
+    "أما نحن فنلجأ إلى كهفنا وندخل في سبات الشتاء! نظل معلقين طوال فصل الشتاء، ونلف أجنحتنا حول أجسامنا مثل البطانية وننام رأسًا على عقب!",
+    "في الحقيقة، نحن الخفافيش نحب العيش في جماعات! لهذا السبب نعيش كمجموعة في الكهوف والأماكن المظلمة! ربما تسأل نفسك: كيف نجد بعضنا البعض؟ حسنًا، الأمر واضح! بالصوت! نحن نملك آذانًا حادة للغاية!",
+    "أوه! يا أصدقائي! يبدو أن أمي تناديني! يجب أن أذهب الآن! إلى اللقاء!"
+],
+            en: [
+                'Hello! I am a baby bat! You must have seen me flying! But you may not believe it, but I am not a bird! It is true that I fly and I like to fly, but I am a mammal and I have no feathers at all!',
+                'Among all the mammals in the world, only we bats can fly! It’s cool, isn’t it? Like other mammals, our body is full of hair!',
+                'But unlike other mammals, we bats have wings! Big wings that look like thin skin! In fact, we have long arms and fingers, and our wings are the skin between our arms and our bodies!',
+                'There are many interesting things about us that you will be surprised if I tell you! For example, the eyes of us bats are different from you humans! did you know? No, you didn’t know! Instead of our eyes, we use our nose and ears for navigation!',
+                'Do you ask how? We produce a loud sound with our nose and mouth and then our sound hits the surrounding things and returns to our ears.',
+                'By hearing this echo, we know how big the obstacle is and how far it is from us. This is how we find our way and move forward without any accidents!',
+                'We bats find our food in the same way! can you believe it? Tell me, do you know what we eat? Well, it is clear! Insects! We eat insects! Of course, some bats eat fruit. These bats help to pollinate the fruits and make it green everywhere.',
+                'We go almost everywhere. From mountains, plains and forests to villages and cities! At night, when the insects come out, we also come out of our homes and eat an insect meal!',
+                'During the day, we go to caves, crevices or any other dark place where you can rest and sleep! We basically sleep during the day and stay awake at night!',
+                'I think you think our sleeping is funny too! Because we cling to the roof or tree branches with our feet and sleep upside down! I am sure that you have never seen any animal that sleeps like us!',
+                'When winter comes and the weather gets cold, insects disappear! We do not know where they go! Some bats migrate to warm places to find food!',
+                'But we take shelter in our cave and fall into hibernation! We hang around the whole winter season, we wrap our wings around us like a blanket and we sleep upside down!',
+                'Indeed, we bats love groups and community! That’s why we live as a group in caves and dark places! You must be asking yourself, how do we find each other? Well, it is clear! with sound! We have very sharp ears!',
+                'Oh!  Guys! It seems my mom is calling me! I must go! so goodbye for now!'
+
+            ]
+        }
+    };
+
+    let lang = 'en';
+    let page = 0;
+    let isRepeat = false;
+    let playbackRates = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    let currentRateIndex = 2; // Starts at 1x
+
+    function renderStory() {
+        document.getElementById('storyTitle').textContent = storyData.title[lang];
+        document.getElementById('storyContent').textContent = storyData.pages[lang][page];
+        document.getElementById('storyImage').src = storyData.images[page];
+        document.getElementById('storyContent').setAttribute('lang', lang);
+        document.getElementById('pageIndicator').textContent = (page+1) + ' / ' + storyData.pages[lang].length;
+        document.getElementById('narration').src = storyData.narration[lang];
+        document.getElementById('interactEmoji').textContent = storyData.interactEmoji;
+        document.querySelectorAll('.story-nav-btn')[0].disabled = (page === 0);
+        document.querySelectorAll('.story-nav-btn')[1].disabled = (page === storyData.pages[lang].length-1);
+        
+        // Load the new audio
+        const audio = document.getElementById('narration');
+        audio.load();
+        updateAudioProgress();
+    }
+
+    function nextPage() {
+        if(page < storyData.pages[lang].length-1) { 
+            page++; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function prevPage() {
+        if(page > 0) { 
+            page--; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        page = 0;
+        renderStory();
+        stopAudio();
+    }
+
+    function toggleAudio() {
+        const audio = document.getElementById('narration');
+        const btnText = document.getElementById('audioBtnText');
+        if (audio.paused) {
+            audio.play();
+            btnText.textContent = (lang === 'ar') ? 'إيقاف السرد' : 'Stop Narration';
+        } else {
+            audio.pause();
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        }
+        audio.onended = () => {
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        };
+    }
+
+    function stopAudio() {
+        const audio = document.getElementById('narration');
+        audio.pause();
+        audio.currentTime = 0;
+        document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+    }
+
+    function interactAction() {
+        const emoji = document.getElementById('interactEmoji');
+        emoji.style.transition = 'transform 0.4s cubic-bezier(.42,1.5,.58,1)';
+        emoji.style.transform = 'translateY(-18px) scale(1.3) rotate(-10deg)';
+        setTimeout(() => {
+            emoji.style.transform = '';
+        }, 400);
+    }
+
+    function addToFavorites(title, url) {
+        const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        const story = { title, url };
+
+        if (!favorites.some(fav => fav.title === title)) {
+            favorites.push(story);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            alert('The story has been added to favorites successfully!');
+        } else {
+            alert('The story is already in favorites.');
+        }
+    }
+
+    function updateAudioProgress() {
+        const audio = document.getElementById('narration');
+        const progressBar = document.getElementById('audioProgress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        
+        if (audio.duration) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = percent + '%';
+            
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+            durationEl.textContent = formatTime(audio.duration);
+        }
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function setupAudioControls() {
+        const audio = document.getElementById('narration');
+        const progressContainer = document.querySelector('.progress-container');
+        const repeatBtn = document.getElementById('repeatBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const speedBtn = document.getElementById('speedBtn');
+        
+        // Click to seek
+        progressContainer.addEventListener('click', (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const pos = (e.pageX - rect.left) / rect.width;
+            audio.currentTime = pos * audio.duration;
+        });
+        
+        // Repeat toggle
+        repeatBtn.addEventListener('click', () => {
+            isRepeat = !isRepeat;
+            repeatBtn.classList.toggle('text-blue-600', isRepeat);
+            repeatBtn.classList.toggle('text-gray-700', !isRepeat);
+        });
+        
+        // Volume control
+        volumeBtn.addEventListener('click', () => {
+            volumeSlider.classList.toggle('hidden');
+        });
+        
+        volumeSlider.querySelector('input').addEventListener('input', (e) => {
+            audio.volume = e.target.value;
+            volumeBtn.innerHTML = e.target.value == 0 ? 
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>' :
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" /></svg>';
+        });
+        
+        // Playback speed
+        speedBtn.addEventListener('click', () => {
+            currentRateIndex = (currentRateIndex + 1) % playbackRates.length;
+            const rate = playbackRates[currentRateIndex];
+            audio.playbackRate = rate;
+            speedBtn.innerHTML = `<span class="text-sm font-medium">${rate}x</span>`;
+        });
+        
+        // Update progress bar regularly
+        audio.addEventListener('timeupdate', updateAudioProgress);
+        
+        audio.addEventListener('ended', () => {
+            if (isRepeat) {
+                audio.currentTime = 0;
+                audio.play();
+            } else {
+                document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+            }
+        });
+        
+        audio.addEventListener('loadedmetadata', () => {
+            updateAudioProgress();
+        });
+    }
+
+    // Add scroll animation
+    const fadeIns = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    });
+    fadeIns.forEach((fadeIn) => {
+        observer.observe(fadeIn);
+    });
+
+    // Initialize the story and audio controls
+    document.addEventListener('DOMContentLoaded', () => {
+        renderStory();
+        setupAudioControls();
+    });
+</script>
+</body>
+</html>

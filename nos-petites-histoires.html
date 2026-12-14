@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lily, the Bravest Girl - Children's Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="index.js" defer></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #FFDEE9, #B5FFFC);
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .story-image {
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .progress-container {
+            cursor: pointer;
+        }
+        .progress-bar {
+            transition: width 0.1s linear;
+        }
+        .audio-controls {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans">
+<header class="bg-gradient-to-r from-yellow-400 via-red-300 to-blue-400 p-6 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-white flex items-center space-x-2">
+            <span class="inline-block bg-white text-blue-500 px-4 py-2 rounded-full shadow-lg animate-bounce">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-green-500">
+                    Lily, the Bravest Girl Story
+                </span>
+            </span>
+        </h1>
+        <nav>
+            <ul class="flex space-x-6">
+                <li>
+                    <a href="index.html" class="text-lg font-semibold text-white hover:underline hover:scale-110 transition-transform">
+                        Home
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+<section class="text-center p-8 bg-gradient-to-r from-blue-200 to-green-200 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold mb-4">Welcome to the World of Children's Stories</h2>
+    <p class="text-lg">Discover the most beautiful and fun stories for kids</p>
+</section>
+
+<main class="container mx-auto my-8 p-4">
+    <article class="bg-white rounded-lg shadow-md p-6 fade-in max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 id="storyTitle" class="text-3xl font-bold text-green-600">Lily, the Bravest Girl</h1>
+            <button class="lang-switch p-2 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors" 
+                    onclick="toggleLang()" title="Switch Language">🌐</button>
+        </div>
+        
+        <div class="mb-6 text-center">
+            <img id="storyImage" 
+                 class="mx-auto rounded-lg shadow-lg w-full max-w-md h-auto object-cover" 
+                 src="https://moonzia.com/wp-content/uploads/2024/02/Lily-the-bravest-girl-story-min.webp" 
+                 alt="Lily, the Bravest Girl">
+        </div>
+        
+        <div id="storyContent" class="text-gray-700 text-lg leading-relaxed mb-6 text-center" lang="en"></div>
+        
+        <div class="flex justify-between items-center mb-6">
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="prevPage()">Prev</button>
+            <span id="pageIndicator" class="text-gray-600">1 / 13</span>
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="nextPage()">Next</button>
+        </div>
+        
+        <!-- عناصر التحكم في الصوت المضافة -->
+        <div class="audio-controls flex flex-col items-center mt-4">
+            <div class="progress-container w-full max-w-md bg-gray-200 rounded-full h-2.5 mb-2">
+                <div id="audioProgress" class="progress-bar bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+            <div class="time-display flex justify-between w-full max-w-md text-sm text-gray-600 mb-2">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+            <div class="advanced-controls flex items-center space-x-4">
+                <button id="repeatBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Repeat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </button>
+                <button id="volumeBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Volume">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" />
+                    </svg>
+                </button>
+                <div id="volumeSlider" class="hidden w-24">
+                    <input type="range" min="0" max="1" step="0.01" value="1" class="w-full">
+                </div>
+                <button id="speedBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Playback Speed">
+                    <span class="text-sm font-medium">1x</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="flex justify-center space-x-4 mt-4">
+            <button class="audio-btn bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition-colors flex items-center" 
+                    onclick="toggleAudio()">
+                🔊 <span id="audioBtnText" class="mr-2"> Play Narration</span>
+            </button>
+            <button class="interact-btn bg-purple-500 text-white py-2 px-4 rounded hover:bg-purple-600 transition-colors flex items-center" 
+                    onclick="interactAction()">
+                <span class="interact-emoji" id="interactEmoji">🐰</span> 
+                <span class="mr-2">Touch the rabbit!</span>
+            </button>
+            <button class="favorite-btn bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600 transition-colors"
+                    onclick="addToFavorites('Lily, the Bravest Girl', 'nos-petites-histoires.html')">
+                Add to Favorites ⭐
+            </button>
+        </div>
+    </article>
+</main>
+
+<footer class="bg-green-500 text-white p-4 text-center">
+    <p>© 2025 Children's Stories. All rights reserved.</p>
+</footer>
+
+<audio id="narration"></audio>
+
+<script>
+    const storyData = {
+        title: { ar: 'ليلى، أشجع فتاة', en: 'Lily, the Bravest Girl' },
+        images: [
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-a-beautiful-girl-1-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-getting-bullied-2-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-getting-bullied-2-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Emma-calming-lily-3-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lilly-and-Emma-being-friends-4-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lilly-and-Emma-being-friends-4-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-talking-to-teache-5-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/teacher-talking-about-kindness-6-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-being-happy-at-school-7-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-being-happy-at-school-7-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-being-happy-at-school-7-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-being-happy-at-school-7-min-768x768.webp',
+            'https://moonzia.com/wp-content/uploads/2024/02/Lily-being-happy-at-school-7-min-768x768.webp'
+        ],
+        narration: {
+            ar: 'assets/story4_narration.mp3',
+            en: 'assets/story4_narration_en.mp3'
+        },
+        interactEmoji: '🐰',
+        pages: {
+           ar: [
+    "في بلدة هارموني فيل الصغيرة، حيث يعرف الجميع بعضهم البعض، كانت تعيش فتاة صغيرة تُدعى ليلى. كانت معروفة بضحكتها المعدية والدفء الذي كان يشع من قلبها. كانت مدرسة هارموني فيل الابتدائية بمثابة بيتها الثاني، مكان مليء بالضحك والفرح، حتى جاء عاصفة غير مرحب بها.",
+    "بدأت علامات المتاعب في الظهور أثناء وقت الاستراحة. كانت ليلى تحب قضاء الوقت في الخارج، تلعب الألعاب مع زملائها في الفصل. ولكن مجموعة من المتنمرين بقيادة جاك، صبي يحمل الكثير من الغضب في قلبه، قرروا أن يجعلوا ليلى هدفهم.",
+    "كانوا يلتفون حولها، يتهكمون ويطلقون تعليقات قاسية على مظهرها. ليلى، رغم قوتها الداخلية، لم تستطع أن تمنع نفسها من الشعور بالألم مع كل كلمة جارحة تُقال لها.",
+    "في إحدى الظهيرات المشمسة، وجدت ليلى نفسها جالسة بمفردها على مقعد، تفكر في الكلمات القاسية التي سُمعت بها. عندها اقتربت منها إيما، فتاة طيبة القلب وصادقة الروح. كانت إيما تراقب التنمر من بعيد ولم تستطع تحمّل رؤية ليلى حزينة.",
+    "قالت إيما بابتسامة دافئة: \"مرحبًا ليلى، لقد رأيت ما يحدث، وأعتقد أن ما يفعلونه بكِ ليس عدلاً. أنتِ لا تستحقين هذه المعاملة.\" نظرت ليلى إليها بدهشة، وعيناها تلمعان بالدموع. جلست إيما بجانبها وأكملت:",
+    "\"أتعلمين؟ أمي دائمًا تقول إن الأشخاص الذين يؤذون الآخرين غالبًا ما يعانون من ألم بداخلهم. الأمر ليس عنكِ، بل عنهم. لا تسمحي لكلماتهم أن تحدد من تكونين.\" بدأت صداقة جديدة تزهر بين ليلى وإيما. قضيتا أيامهما معًا يتبادلان القصص والأحلام والضحكات.",
+    "من خلال تشجيع إيما، وجدت ليلى القوة لمواجهة المتنمرين وطلب المساعدة من معلمتها الموثوقة.",
+    "لاحظت المعلمة القلقة خطورة الموقف، وقررت أن تتعامل مع الأمر بشكل مباشر. نظمت اجتماعًا لجميع طلاب المدرسة للحديث عن أهمية اللطف والتعاطف وعواقب التنمر. قصة ليلى التي تم سردها أمام الجميع لامست قلوب الكثيرين.",
+    "ومع مرور الأيام، توحد مجتمع المدرسة بأكمله ضد التنمر. تعاون الطلاب والمعلمون وأولياء الأمور لخلق بيئة أكثر دعمًا وتقبلًا. أصبحت رحلة ليلى مصدر إلهام، وأشعلت شرارة التغيير الإيجابي الذي حول المدرسة المنقسمة إلى جبهة واحدة ضد التنمر.",
+    "تلقى المتنمرون عقوبات على أفعالهم، وأصبحت قصة ليلى نقطة انطلاق للتعاطف والفهم. احتفلت المدرسة بالاختلافات، وشعرت ليلى، وهي محاطة بالأصدقاء والداعمين، بإحساس جديد بالانتماء.",
+    "الضحكات التي كانت تبدو بعيدة عادت تملأ أرجاء المدرسة، شهادة حية على قوة الصداقة وصلابة فتاة صغيرة اسمها ليلى.",
+    "أصبحت مدرسة هارموني فيل الابتدائية مكانًا يسود فيه اللطف، وكانت روح ليلى المضيئة تنير قلوب كل من يلتقي بها.",
+    "\"العبرة:\" القصة تعلمنا أن الشجاعة ليست غياب الخوف، بل مواجهته بشجاعة. كما تُظهر أن اللطف ومساعدة الآخرين من أعظم أفعال الشجاعة."
+],
+            en: [
+                'In the quaint town of Harmonyville, where everyone knew everyone, lived a little girl named Lily. She was known for her infectious laughter and the warmth that radiated from her heart. Harmonyville Elementary was Lily’s second home, a place filled with laughter and joy, until the arrival of an unwelcome storm.',
+                'The first signs of trouble emerged during recess. Lily loved spending time outdoors, playing games with her classmates. However, a group of bullies led by Jake, a boy with a chip on his shoulder, decided to target Lily.',
+                'They would gather around her, taunting and making cruel comments about her appearance. Lily, though strong in spirit, couldn’t help but feel a pang of hurt with each hurtful word.',
+                'One sunny afternoon, Lily found herself alone on a bench, contemplating the hurtful words that had been thrown her way. That’s when Emma, a kind-hearted girl with a genuine spirit, approached her. Emma had observed the bullying from a distance and couldn’t bear to see Lily in pain.',
+                '“Hi, Lily,” Emma greeted her with a warm smile, “I’ve seen what’s been happening, and I don’t think it’s right. You don’t deserve to be treated that way. ”Lily, surprised by the unexpected support, looked up, her eyes brimming with tears. Emma sat down beside her and continued:',
+                '“You know, my mom always says that people who hurt others are often dealing with their own pain. It’s not about you; it’s about them. Don’t let their words define you.” The newfound friendship blossomed between Lily and Emma. They spent their days together, sharing stories, dreams, and laughter.',
+                'Emma’s encouragement gave Lily the strength to confront the bullies and seek help from a trusted teacher.',
+                'The concerned teacher, realizing the gravity of the situation, decided to address the issue head-on. She organized a school assembly to discuss the importance of kindness, empathy, and the consequences of bullying. Lily’s story, shared with the entire school, touched the hearts of many.',
+                'As the days unfolded, the school community rallied together against bullying. Students, teachers, and parents collaborated to create a more inclusive and supportive environment. Lily’s journey became a source of inspiration, sparking a positive change that transformed the once-divided school into a united front against bullying.',
+                'The bullies faced consequences for their actions, and Lily’s story became a catalyst for empathy and understanding. The school celebrated differences, and Lily, surrounded by friends and supporters, felt a renewed sense of belonging.',
+                'The laughter that once seemed distant now echoed through the halls, a testament to the power of friendship and the resilience of a little girl named Lily.',
+                'Harmonyville Elementary had become a place where kindness prevailed, and Lily’s radiant spirit illuminated the hearts of all who crossed her path.',
+                '“Moral:” teaches that bravery isn’t the absence of fear, but facing it with courage. It also shows that kindness and helping others can be acts of great bravery.'
+
+            ]
+        }
+    };
+
+    let lang = 'en';
+    let page = 0;
+    let isRepeat = false;
+    let playbackRates = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    let currentRateIndex = 2; // Starts at 1x
+
+    function renderStory() {
+        document.getElementById('storyTitle').textContent = storyData.title[lang];
+        document.getElementById('storyContent').textContent = storyData.pages[lang][page];
+        document.getElementById('storyImage').src = storyData.images[page];
+        document.getElementById('storyContent').setAttribute('lang', lang);
+        document.getElementById('pageIndicator').textContent = (page+1) + ' / ' + storyData.pages[lang].length;
+        document.getElementById('narration').src = storyData.narration[lang];
+        document.getElementById('interactEmoji').textContent = storyData.interactEmoji;
+        document.querySelectorAll('.story-nav-btn')[0].disabled = (page === 0);
+        document.querySelectorAll('.story-nav-btn')[1].disabled = (page === storyData.pages[lang].length-1);
+        
+        // Load the new audio
+        const audio = document.getElementById('narration');
+        audio.load();
+        updateAudioProgress();
+    }
+
+    function nextPage() {
+        if(page < storyData.pages[lang].length-1) { 
+            page++; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function prevPage() {
+        if(page > 0) { 
+            page--; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        page = 0;
+        renderStory();
+        stopAudio();
+    }
+
+    function toggleAudio() {
+        const audio = document.getElementById('narration');
+        const btnText = document.getElementById('audioBtnText');
+        if (audio.paused) {
+            audio.play();
+            btnText.textContent = (lang === 'ar') ? 'إيقاف السرد' : 'Stop Narration';
+        } else {
+            audio.pause();
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        }
+        audio.onended = () => {
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        };
+    }
+
+    function stopAudio() {
+        const audio = document.getElementById('narration');
+        audio.pause();
+        audio.currentTime = 0;
+        document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+    }
+
+    function interactAction() {
+        const emoji = document.getElementById('interactEmoji');
+        emoji.style.transition = 'transform 0.4s cubic-bezier(.42,1.5,.58,1)';
+        emoji.style.transform = 'translateY(-18px) scale(1.3) rotate(-10deg)';
+        setTimeout(() => {
+            emoji.style.transform = '';
+        }, 400);
+    }
+
+    function addToFavorites(title, url) {
+        const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        const story = { title, url };
+
+        if (!favorites.some(fav => fav.title === title)) {
+            favorites.push(story);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            alert('The story has been added to favorites successfully!');
+        } else {
+            alert('The story is already in favorites.');
+        }
+    }
+
+    function updateAudioProgress() {
+        const audio = document.getElementById('narration');
+        const progressBar = document.getElementById('audioProgress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        
+        if (audio.duration) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = percent + '%';
+            
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+            durationEl.textContent = formatTime(audio.duration);
+        }
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function setupAudioControls() {
+        const audio = document.getElementById('narration');
+        const progressContainer = document.querySelector('.progress-container');
+        const repeatBtn = document.getElementById('repeatBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const speedBtn = document.getElementById('speedBtn');
+        
+        // Click to seek
+        progressContainer.addEventListener('click', (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const pos = (e.pageX - rect.left) / rect.width;
+            audio.currentTime = pos * audio.duration;
+        });
+        
+        // Repeat toggle
+        repeatBtn.addEventListener('click', () => {
+            isRepeat = !isRepeat;
+            repeatBtn.classList.toggle('text-blue-600', isRepeat);
+            repeatBtn.classList.toggle('text-gray-700', !isRepeat);
+        });
+        
+        // Volume control
+        volumeBtn.addEventListener('click', () => {
+            volumeSlider.classList.toggle('hidden');
+        });
+        
+        volumeSlider.querySelector('input').addEventListener('input', (e) => {
+            audio.volume = e.target.value;
+            volumeBtn.innerHTML = e.target.value == 0 ? 
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>' :
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" /></svg>';
+        });
+        
+        // Playback speed
+        speedBtn.addEventListener('click', () => {
+            currentRateIndex = (currentRateIndex + 1) % playbackRates.length;
+            const rate = playbackRates[currentRateIndex];
+            audio.playbackRate = rate;
+            speedBtn.innerHTML = `<span class="text-sm font-medium">${rate}x</span>`;
+        });
+        
+        // Update progress bar regularly
+        audio.addEventListener('timeupdate', updateAudioProgress);
+        
+        audio.addEventListener('ended', () => {
+            if (isRepeat) {
+                audio.currentTime = 0;
+                audio.play();
+            } else {
+                document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+            }
+        });
+        
+        audio.addEventListener('loadedmetadata', () => {
+            updateAudioProgress();
+        });
+    }
+
+    // Add scroll animation
+    const fadeIns = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    });
+    fadeIns.forEach((fadeIn) => {
+        observer.observe(fadeIn);
+    });
+
+    // Initialize the story and audio controls
+    document.addEventListener('DOMContentLoaded', () => {
+        renderStory();
+        setupAudioControls();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I am Marie Curie - Children's Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="index.js" defer></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #FFDEE9, #B5FFFC);
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .story-image {
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .progress-container {
+            cursor: pointer;
+        }
+        .progress-bar {
+            transition: width 0.1s linear;
+        }
+        .audio-controls {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans">
+<header class="bg-gradient-to-r from-yellow-400 via-red-300 to-blue-400 p-6 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-white flex items-center space-x-2">
+            <span class="inline-block bg-white text-blue-500 px-4 py-2 rounded-full shadow-lg animate-bounce">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-green-500">
+                    I am Marie Curie Story
+                </span>
+            </span>
+        </h1>
+        <nav>
+            <ul class="flex space-x-6">
+                <li>
+                    <a href="index.html" class="text-lg font-semibold text-white hover:underline hover:scale-110 transition-transform">
+                        Home
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+<section class="text-center p-8 bg-gradient-to-r from-blue-200 to-green-200 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold mb-4">Welcome to the World of Children's Stories</h2>
+    <p class="text-lg">Discover the most beautiful and fun stories for kids</p>
+</section>
+
+<main class="container mx-auto my-8 p-4">
+    <article class="bg-white rounded-lg shadow-md p-6 fade-in max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 id="storyTitle" class="text-3xl font-bold text-yellow-600">I am Marie Curie</h1>
+            <button class="lang-switch p-2 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors" 
+                    onclick="toggleLang()" title="Switch Language">🌐</button>
+        </div>
+        
+        <div class="mb-6 text-center">
+            <img id="storyImage" 
+                 class="mx-auto rounded-lg shadow-lg w-full max-w-md h-auto object-cover" 
+                 src="https://moonzia.com/wp-content/uploads/2025/03/I-am-Marie-Curie-min.jpg" 
+                 alt="I am Marie Curie">
+        </div>
+        
+        <div id="storyContent" class="text-gray-700 text-lg leading-relaxed mb-6 text-center" lang="en"></div>
+        
+        <div class="flex justify-between items-center mb-6">
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="prevPage()">Prev</button>
+            <span id="pageIndicator" class="text-gray-600">1 / 18</span>
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="nextPage()">Next</button>
+        </div>
+        
+        <!-- عناصر التحكم في الصوت المضافة -->
+        <div class="audio-controls flex flex-col items-center mt-4">
+            <div class="progress-container w-full max-w-md bg-gray-200 rounded-full h-2.5 mb-2">
+                <div id="audioProgress" class="progress-bar bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+            <div class="time-display flex justify-between w-full max-w-md text-sm text-gray-600 mb-2">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+            <div class="advanced-controls flex items-center space-x-4">
+                <button id="repeatBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Repeat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </button>
+                <button id="volumeBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Volume">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" />
+                    </svg>
+                </button>
+                <div id="volumeSlider" class="hidden w-24">
+                    <input type="range" min="0" max="1" step="0.01" value="1" class="w-full">
+                </div>
+                <button id="speedBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Playback Speed">
+                    <span class="text-sm font-medium">1x</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="flex justify-center space-x-4 mt-4">
+            <button class="audio-btn bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition-colors flex items-center" 
+                    onclick="toggleAudio()">
+                🔊 <span id="audioBtnText" class="mr-2"> Play Narration</span>
+            </button>
+            <button class="interact-btn bg-purple-500 text-white py-2 px-4 rounded hover:bg-purple-600 transition-colors flex items-center" 
+                    onclick="interactAction()">
+                <span class="interact-emoji" id="interactEmoji">🐰</span> 
+                <span class="mr-2">Touch the rabbit!</span>
+            </button>
+            <button class="favorite-btn bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600 transition-colors"
+                    onclick="addToFavorites('I am Marie Curie', 'one.html')">
+                Add to Favorites ⭐
+            </button>
+        </div>
+    </article>
+</main>
+
+<footer class="bg-green-500 text-white p-4 text-center">
+    <p>© 2025 Children's Stories. All rights reserved.</p>
+</footer>
+
+<audio id="narration"></audio>
+
+<script>
+    const storyData = {
+        title: { ar: 'أنا ماري كوري ', en: 'I am Marie Curie' },
+        images: [
+            'https://moonzia.com/wp-content/uploads/2025/03/I-am-Marie-Curie-min.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-reading-with-mom-and-dad-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/MArie-Curie-lost-her-mom-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Mrie-and-sister-planning-to-go-to-Paris-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Mrie-and-sister-planning-to-go-to-Paris-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-Curie-studying-in-Paris-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-Curie-studying-in-Paris-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-Curies-wedding-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-Curies-wedding-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-and-her-husband-in-LAB-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/MArie-and-her-husband-trying-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-and-Pierre-disovering-new-elements-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-and-Pierre-disovering-new-elements-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-lost-her-husband-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-Curie-winning-Nobel-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-helping-in-WWI-min-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-Curie-1867-1934.jpg',
+            'https://moonzia.com/wp-content/uploads/2025/03/Marie-Curie-1867-1934.jpg'
+        ],
+        narration: {
+            ar: 'assets/story1_narration.mp3',
+            en: 'assets/story1_narration_en.mp3'
+        },
+        interactEmoji: '🐰',
+        pages: {
+           ar: [
+                '!مرحبًا! اسمي ماري، وأريد أن أحكي لكم قصتي. إنها قصة عن التعلّم، والتألّق، تمامًا مثل النجوم ',
+                'كنت فتاة صغيرة في بولندا، منذ وقت طويل جدًا. كان اسمي وقتها مانيا سكودوفسكا. كنت أحب اللعب في الخارج، تمامًا مثلكم! لكن أكثر شيء كنت أحبه هو القراءة. كان لدى والدي الكثير من الكتب، وكنت أقرأها كلها! كنت أحب القصص عن العلم، وعن كيف يعمل كل شيء. كان والدي معلّمًا، وكانت والدتي معلّمة أيضًا. هما من علّماني كم هو مهم أن نتعلّم.',
+                'كنت طالبة ممتازة في المدرسة. كنت أحب الأرقام والألغاز. لكن في حياتي كان هناك حزن أيضًا؛ أصيبت أمي بمرض شديد، وذهبت إلى السماء عندما كنت صغيرة. حزنت كثيرًا، لكني كنت أعرف أن أمي كانت تريدني أن أكون قوية.',
+                '!كنت دائمًا أحب أن أتعلم المزيد، خاصةً عن العلوم. لكن في بولندا لم يكن مسموحًا للفتيات أن يدخلن الجامعة؛ فقط الأولاد يستطيعون ذلك. حزنت كثيرًا، أردت أن أتعلم مثل الأولاد!',
+                '!لكن أختي برونيا وأنا وضعنا خطة: سنذهب إلى باريس! كان في باريس جامعة مشهورة اسمها السوربون. لكن أولًا، ستذهب برونيا؛ كانت تريد أن تصبح طبيبة، وأنا سأعمل وأرسل لها المال. وبعدما تصبح طبيبة، سترسل لي المال، لكي أذهب أنا أيضًا إلى السوربون!',
+                '!عملت كمعلمة للأطفال. كان العمل صعبًا، وكنت أفتقد عائلتي كثيرًا. لكنني كنت أوفّر المال، وأكتب رسائل إلى برونيا. وأخيرًا جاء اليوم المنتظر! أصبحت برونيا طبيبة، وأصبح بإمكاني الذهاب إلى باريس!',
+                'كانت باريس مدينة كبيرة ومثيرة! كنت سعيدة جدًا في جامعة السوربون. درست بجدٍ كبير، تعلمت الرياضيات والفيزياء والكيمياء؛ كان الأمر مثل السحر! أحببت أن أعرف كيف يعمل العالم.',
+                'كنت فقيرة جدًا. كنت أعيش في غرفة صغيرة جدًا، وأحيانًا كنت أشعر بالبرد والجوع. لكن لم يكن هذا مهمًا بالنسبة لي؛ كنت أتعلّم! وكان التعلّم هو الشيء الذي أحببته أكثر من أي شيء.',
+                'وفي يومٍ من الأيام، قابلت رجلًا اسمه بيير كوري. كان عالمًا مثلي. كان طيبًا وذكيًا جدًا. كنا نتحدث عن العلم لساعات طويلة. أحببنا أن نعمل معًا. أصبحنا أصدقاء، ثم وقعنا في الحب! وتزوّجنا، وكنا سعداء جدًا.',
+                'عملنا معًا في مختبر صغير. كان باردًا ورطبًا، لكننا لم نهتم؛ كنا نبحث عن شيء خاص جدًا. كنا ندرس صخرة اسمها البيتشلبلند. كانت غريبة جدًا؛ كانت تبدو وكأنها تصدر طاقة، مثل ضوء صغير!',
+                'عملنا لسنوات طويلة. كنا نغلي البيتشلبلند، ونقلّبه، ونقيس الطاقة التي تصدر منه. كان العمل صعبًا، لكننا لم نستسلم أبدًا؛ كنا نؤمن أن هناك شيئًا جديدًا مخبّأ داخل هذه الصخرة.',
+                'وأخيرًا، وجدناه! اكتشفنا عنصرين جديدين! سمّينا الأول بولونيوم، على اسم بلدي الحبيب بولندا، وسمّينا الثاني الراديوم، لأنه كان مشعًا جدًا، مثل النجم اللامع!',
+                'كان الراديوم مميزًا جدًا؛ كان يضيء في الظلام ويصدر حرارة، بل وكان يستطيع قتل الخلايا المريضة! عرفنا أنه يمكن أن يساعد المرضى المصابين بالسرطان.',
+                'انبهر الناس باكتشافنا. فزنا بجائزة كبيرة اسمها جائزة نوبل؛ كان يومًا سعيدًا جدًا! واصلنا أنا وبيير العمل معًا. كنا نحب التعلّم واكتشاف أشياء جديدة. لكن بعد ذلك، حدث شيء حزين جدًا؛ وقع حادث لبيير، وذهب إلى السماء. حزنت كثيرًا، لكني كنت أعرف أن بيير كان يريدني أن أتابع عملي.',
+                'وأكملت طريقي في العلم، وفزت بجائزة نوبل مرة ثانية! كنت أول امرأة في العالم تفوز بجائزتي نوبل! كنت فخورة جدًا، لكنني كنت أعلم أن الأهم هو أن أستخدم علمي لمساعدة الآخرين.',
+                'ساعدت في بناء مستشفيات تحتوي على أجهزة أشعة؛ هذه الأجهزة تساعد الأطباء على رؤية داخل أجساد المرضى لكي يعالجوا العظام المكسورة والأمراض. حتى في الحرب العالمية الأولى، كنت أساعد الأطباء؛ كنت أقود شاحنة فيها أجهزة أشعة وأتنقّل بها لمساعدة الجنود المرضى والمصابين.',
+                'عملت بجد طوال حياتي، وتعلمت الكثير. تعلمت أن العلم يشبه لغزًا كبيرًا، ويمكننا جميعًا أن نساعد في حله. تعلمت أنه حتى عندما تكون الحياة صعبة، يجب ألا نستسلم أبدًا. وتعلمت أن أهم شيء هو أن نستخدم معرفتنا لمساعدة الآخرين.',
+                'لذا، تذكروا قصتي: تعلّموا، وتألقوا، تمامًا مثل النجوم! ولا تتخلّوا أبدًا عن أحلامكم. ربما يومًا ما تكتشفون أنتم أيضًا شيئًا مدهشًا!'
+            ],
+            en: [
+                'Bonjour! My name is Marie, and I want to tell you my story. It\'s a story about learning, and shining, just like the stars!',
+                'I was a little girl in Poland, a long, long time ago. My name then was Mania Sklodowska. I loved to play outside, just like you! But most of all, I loved to read. My papa had lots of books, and I read them all! I loved stories about science, about how things work. My papa was a teacher, and my mama was a teacher too. They taught me how important it is to learn.',
+                'I was very good at school. I loved numbers and puzzles. But it was sad too. My mama got very sick, and she went to heaven when I was little. That made me very sad, but I knew she would want me to be strong.',
+                'I always wanted to learn more, especially about science. But in Poland, girls couldn\'t go to university. Only boys could. That made me very sad. I wanted to learn like the boys!',
+                'My sister Bronia and I made a plan. We would go to Paris! Paris had a famous university called the Sorbonne. But first, Bronia would go. She would study to be a doctor. I would work and send her money. Then, when she was a doctor, she would send me money, and I could go to the Sorbonne!',
+                'I worked as a governess, teaching children. It was hard work, and I missed my family. But I saved my money, and I wrote letters to Bronia. Finally, the day came! Bronia was a doctor, and I could go to Paris!',
+                'Paris was big and exciting! I was so happy to be at the Sorbonne. I studied very hard. I learned about math, physics, and chemistry. It was like magic! I loved learning about how the world works.',
+                'I was very poor. I lived in a tiny room, and sometimes I was very cold and hungry. But I didn\'t care. I was learning! I loved to learn!',
+                'One day, I met a man named Pierre Curie. He was a scientist too. He was very kind and very smart. We talked about science for hours and hours. We loved to work together. We became friends, and then we fell in love! We got married, and we were very happy.',
+                'We worked together in a small lab. It was very cold and damp, but we didn\'t mind. We were looking for something very special. We were studying a rock called pitchblende. It was very strange. It seemed to give off energy, like a tiny light.',
+                'We worked for many years. We boiled the pitchblende, and we stirred it, and we measured the energy. It was hard work, but we didn\'t give up. We believed that there was something new hidden inside the rock.',
+                'Finally, we found it! We found two new elements! We called one polonium, after my home country, Poland. And we called the other radium, because it was so radiant, like a shining star!',
+                'Radium was very special. It glowed in the dark, and it gave off heat. It could even kill sick cells! We knew it could help people with cancer.',
+                'People were amazed by our discovery. We won a big prize called the Nobel Prize. It was a very happy day! Pierre and I continued to work together. We loved to learn and to discover new things. But then, a very sad thing happened. Pierre had an accident, and he went to heaven. I was very sad, but I knew he would want me to keep working.',
+                'I kept working, and I won another Nobel Prize! I was the first woman to win two Nobel Prizes! I was very proud, but I knew that the most important thing was to help people.',
+                'I helped to build hospitals with X-ray machines. These machines helped doctors see inside people\'s bodies, so they could find broken bones and sickness. I even helped during the First World War. I drove around in a truck with X-ray machines, helping doctors to save soldiers.',
+                'I worked hard all my life, and I learned so much. I learned that science is like a big puzzle, and we can all help to solve it. I learned that even when things are hard, we should never give up. And I learned that the most important thing is to use our knowledge to help others.',
+                'So, remember my story. Learn, and shine, just like the stars! And never give up on your dreams. Maybe one day, you will discover something amazing too!'
+            ]
+        }
+    };
+
+    let lang = 'en';
+    let page = 0;
+    let isRepeat = false;
+    let playbackRates = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    let currentRateIndex = 2; // Starts at 1x
+
+    function renderStory() {
+        document.getElementById('storyTitle').textContent = storyData.title[lang];
+        document.getElementById('storyContent').textContent = storyData.pages[lang][page];
+        document.getElementById('storyImage').src = storyData.images[page];
+        document.getElementById('storyContent').setAttribute('lang', lang);
+        document.getElementById('pageIndicator').textContent = (page+1) + ' / ' + storyData.pages[lang].length;
+        document.getElementById('narration').src = storyData.narration[lang];
+        document.getElementById('interactEmoji').textContent = storyData.interactEmoji;
+        document.querySelectorAll('.story-nav-btn')[0].disabled = (page === 0);
+        document.querySelectorAll('.story-nav-btn')[1].disabled = (page === storyData.pages[lang].length-1);
+        
+        // Load the new audio
+        const audio = document.getElementById('narration');
+        audio.load();
+        updateAudioProgress();
+    }
+
+    function nextPage() {
+        if(page < storyData.pages[lang].length-1) { 
+            page++; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function prevPage() {
+        if(page > 0) { 
+            page--; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        page = 0;
+        renderStory();
+        stopAudio();
+    }
+
+    function toggleAudio() {
+        const audio = document.getElementById('narration');
+        const btnText = document.getElementById('audioBtnText');
+        if (audio.paused) {
+            audio.play();
+            btnText.textContent = (lang === 'ar') ? 'إيقاف السرد' : 'Stop Narration';
+        } else {
+            audio.pause();
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        }
+        audio.onended = () => {
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        };
+    }
+
+    function stopAudio() {
+        const audio = document.getElementById('narration');
+        audio.pause();
+        audio.currentTime = 0;
+        document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+    }
+
+    function interactAction() {
+        const emoji = document.getElementById('interactEmoji');
+        emoji.style.transition = 'transform 0.4s cubic-bezier(.42,1.5,.58,1)';
+        emoji.style.transform = 'translateY(-18px) scale(1.3) rotate(-10deg)';
+        setTimeout(() => {
+            emoji.style.transform = '';
+        }, 400);
+    }
+
+    function addToFavorites(title, url) {
+        const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        const story = { title, url };
+
+        if (!favorites.some(fav => fav.title === title)) {
+            favorites.push(story);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            alert('The story has been added to favorites successfully!');
+        } else {
+            alert('The story is already in favorites.');
+        }
+    }
+
+    function updateAudioProgress() {
+        const audio = document.getElementById('narration');
+        const progressBar = document.getElementById('audioProgress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        
+        if (audio.duration) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = percent + '%';
+            
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+            durationEl.textContent = formatTime(audio.duration);
+        }
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function setupAudioControls() {
+        const audio = document.getElementById('narration');
+        const progressContainer = document.querySelector('.progress-container');
+        const repeatBtn = document.getElementById('repeatBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const speedBtn = document.getElementById('speedBtn');
+        
+        // Click to seek
+        progressContainer.addEventListener('click', (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const pos = (e.pageX - rect.left) / rect.width;
+            audio.currentTime = pos * audio.duration;
+        });
+        
+        // Repeat toggle
+        repeatBtn.addEventListener('click', () => {
+            isRepeat = !isRepeat;
+            repeatBtn.classList.toggle('text-blue-600', isRepeat);
+            repeatBtn.classList.toggle('text-gray-700', !isRepeat);
+        });
+        
+        // Volume control
+        volumeBtn.addEventListener('click', () => {
+            volumeSlider.classList.toggle('hidden');
+        });
+        
+        volumeSlider.querySelector('input').addEventListener('input', (e) => {
+            audio.volume = e.target.value;
+            volumeBtn.innerHTML = e.target.value == 0 ? 
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>' :
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" /></svg>';
+        });
+        
+        // Playback speed
+        speedBtn.addEventListener('click', () => {
+            currentRateIndex = (currentRateIndex + 1) % playbackRates.length;
+            const rate = playbackRates[currentRateIndex];
+            audio.playbackRate = rate;
+            speedBtn.innerHTML = `<span class="text-sm font-medium">${rate}x</span>`;
+        });
+        
+        // Update progress bar regularly
+        audio.addEventListener('timeupdate', updateAudioProgress);
+        
+        audio.addEventListener('ended', () => {
+            if (isRepeat) {
+                audio.currentTime = 0;
+                audio.play();
+            } else {
+                document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+            }
+        });
+        
+        audio.addEventListener('loadedmetadata', () => {
+            updateAudioProgress();
+        });
+    }
+
+    // Add scroll animation
+    const fadeIns = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    });
+    fadeIns.forEach((fadeIn) => {
+        observer.observe(fadeIn);
+    });
+
+    // Initialize the story and audio controls
+    document.addEventListener('DOMContentLoaded', () => {
+        renderStory();
+        setupAudioControls();
+    });
+</script>
+</body>
+</html>

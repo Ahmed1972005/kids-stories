@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Am a Bear Cub! - Children's Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="index.js" defer></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #FFDEE9, #B5FFFC);
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .story-image {
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .progress-container {
+            cursor: pointer;
+        }
+        .progress-bar {
+            transition: width 0.1s linear;
+        }
+        .audio-controls {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans">
+<header class="bg-gradient-to-r from-yellow-400 via-red-300 to-blue-400 p-6 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-white flex items-center space-x-2">
+            <span class="inline-block bg-white text-blue-500 px-4 py-2 rounded-full shadow-lg animate-bounce">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-green-500">
+                    I Am a Bear Cub Story
+                </span>
+            </span>
+        </h1>
+        <nav>
+            <ul class="flex space-x-6">
+                <li>
+                    <a href="index.html" class="text-lg font-semibold text-white hover:underline hover:scale-110 transition-transform">
+                        Home
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+<section class="text-center p-8 bg-gradient-to-r from-blue-200 to-green-200 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-bold mb-4">Welcome to the World of Children's Stories</h2>
+    <p class="text-lg">Discover the most beautiful and fun stories for kids</p>
+</section>
+
+<main class="container mx-auto my-8 p-4">
+    <article class="bg-white rounded-lg shadow-md p-6 fade-in max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h1 id="storyTitle" class="text-3xl font-bold text-red-600">I am Marie Curie</h1>
+            <button class="lang-switch p-2 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors" 
+                    onclick="toggleLang()" title="Switch Language">🌐</button>
+        </div>
+        
+        <div class="mb-6 text-center">
+            <img id="storyImage" 
+                 class="mx-auto rounded-lg shadow-lg w-full max-w-md h-auto object-cover" 
+                 src="https://moonzia.com/wp-content/uploads/2022/12/I-am-a-bear-cub-story.jpg" 
+                 alt="I Am a Bear Cub!">
+        </div>
+        
+        <div id="storyContent" class="text-gray-700 text-lg leading-relaxed mb-6 text-center" lang="en"></div>
+        
+        <div class="flex justify-between items-center mb-6">
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="prevPage()">Prev</button>
+            <span id="pageIndicator" class="text-gray-600">1 / 12</span>
+            <button class="story-nav-btn bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 transition-colors" 
+                    onclick="nextPage()">Next</button>
+        </div>
+        
+        <!-- عناصر التحكم في الصوت المضافة -->
+        <div class="audio-controls flex flex-col items-center mt-4">
+            <div class="progress-container w-full max-w-md bg-gray-200 rounded-full h-2.5 mb-2">
+                <div id="audioProgress" class="progress-bar bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+            <div class="time-display flex justify-between w-full max-w-md text-sm text-gray-600 mb-2">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+            <div class="advanced-controls flex items-center space-x-4">
+                <button id="repeatBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Repeat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </button>
+                <button id="volumeBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Volume">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" />
+                    </svg>
+                </button>
+                <div id="volumeSlider" class="hidden w-24">
+                    <input type="range" min="0" max="1" step="0.01" value="1" class="w-full">
+                </div>
+                <button id="speedBtn" class="p-2 text-gray-700 hover:text-blue-600" title="Playback Speed">
+                    <span class="text-sm font-medium">1x</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="flex justify-center space-x-4 mt-4">
+            <button class="audio-btn bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600 transition-colors flex items-center" 
+                    onclick="toggleAudio()">
+                🔊 <span id="audioBtnText" class="mr-2"> Play Narration</span>
+            </button>
+            <button class="interact-btn bg-purple-500 text-white py-2 px-4 rounded hover:bg-purple-600 transition-colors flex items-center" 
+                    onclick="interactAction()">
+                <span class="interact-emoji" id="interactEmoji">🐰</span> 
+                <span class="mr-2">Touch the rabbit!</span>
+            </button>
+            <button class="favorite-btn bg-yellow-500 text-white py-2 px-4 rounded hover:bg-yellow-600 transition-colors"
+                    onclick="addToFavorites('I Am a Bear Cub!', 'histoires-enfants.html')">
+                Add to Favorites ⭐
+            </button>
+        </div>
+    </article>
+</main>
+
+<footer class="bg-green-500 text-white p-4 text-center">
+    <p>© 2025 Children's Stories. All rights reserved.</p>
+</footer>
+
+<audio id="narration"></audio>
+
+<script>
+    const storyData = {
+        title: { ar: 'أنا دب صغير', en: 'I Am a Bear Cub!' },
+        images: [
+            'https://moonzia.com/wp-content/uploads/2022/12/I-am-a-bear-cub-story.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/diffrent-bears-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bears-sleep-in-winter-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bears-like-honey-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bears-like-honey-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bears-like-honey-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bears-plant-seeds-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bears-plant-seeds-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bears-plant-seeds-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bear-leaves-a-merk-on-tree-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bear-leaves-a-merk-on-tree-768x768.jpg',
+            'https://moonzia.com/wp-content/uploads/2022/12/bear-leaves-a-merk-on-tree-768x768.jpg'
+
+        ],
+        narration: {
+            ar: 'assets/story2_narration.mp3',
+            en: 'assets/story2_narration_en.mp3'
+        },
+        interactEmoji: '🐰',
+        pages: {
+           ar: [
+            'مرحبًا! أنا دب صغير! طفل دب بني! نحن الدببة البنية فراؤنا كثيف وآذاننا مستديرة. عيوننا صغيرة أيضًا، لكن لدينا خطم كبير وقوي. عندما نولد، يكون هناك حلقة بيضاء حول أعناقنا، لكن كلما اقتربنا من عمر السنتين، يتغير لون هذه الحلقة ويصبح بنيًا! وعندما نكبر، يجب أن نجد طعامنا بأنفسنا ونصبح مستقلين.',
+            'نحن الدببة عادة نمشي على أربع أرجل، ولكن أحيانًا نقف ونمشي على قدمين مثل البشر. أعيش في غابة وسط سلسلة جبال! عائلتنا موجودة في كل أنحاء العالم! مثل سلسلة جبال البرز في إيران. الدببة القطبية، والدببة الكسلانة، والدببة السوداء، وحتى الباندا جزء من عائلتنا!',
+            'في الشتاء، عندما تتساقط الثلوج في كل مكان، نذهب نحن الدببة إلى جحورنا وننام لعدة أشهر! قد يكون الجحر كهفًا صخريًا أو حفرة في الجبل! وعندما يأتي الربيع ويصبح الطقس أكثر دفئًا وتتفتح الأشجار، نستيقظ تدريجيًا.',
+            'لا تظن أن الدببة كسالى وينامون طوال الوقت! لا! نحن نحب التسلق وتسلق الصخور! نصعد الجبال العالية والأشجار ونركض فوق الصخور! نحن أيضًا بارعون في السباحة وصيد الأسماك.',
+            'بيننا، أنا بارع جدًا في الأكل! لا يوجد تقريبًا طعام لا أحبه. فواكه الغابة والفطر، الحشرات تحت الحجارة في الغابة، وأحيانًا الحيوانات الأصغر منا! لكن ألذ شيء على الإطلاق، تعرف ما هو؟ العسل!',
+            'نحن الدببة نحب العسل كثيرًا، ولا نشعر بلسعات النحل أبدًا. لدينا فراء كثيف وشعر كثير، لدرجة أن لسعات النحل لا تستطيع الوصول إلى جلدنا مهما حاولت.',
+            'قد تتساءل كيف ننام نحن الدببة كل هذه الأشهر في الشتاء دون أن نشعر بالجوع! حسنًا، في فصل الخريف نأكل كثيرًا ونملأ بطوننا! وفي الشتاء، يساعدنا دهن هذا الطعام ودفء جحرنا على البقاء دافئين والنوم جيدًا!',
+            'كلنا نحن الدببة نولد في الشتاء! وعندما نولد، لا تكون أعيننا ترى جيدًا، ولا تكون آذاننا قد شُفيت بعد! لكن حتى حلول الربيع، نرضع ما يكفي من حليب أمنا ليقوى بصرنا وسمعنا. وعندما يأتي الربيع، نخرج من الكهف ونتعرف على الغابة والنهر والطبيعة!',
+            'هل تعلم أننا نحن الدببة نساعد الغابة كثيرًا؟ عندما نأكل فواكه الغابة مع بذورها، تصبح هذه البذور جاهزة للزراعة داخل بطوننا. وعندما نتبرز، تخرج هذه البذور وتبدأ في النمو، وبعد عدة سنوات تصبح أشجارًا كبيرة!',
+            'بزراعتنا لهذه الأشجار، نجعل الغابة أكبر، وتستطيع الكثير من الحيوانات الأخرى أن تعيش فيها مثلنا. هل تعرف كيف نشعر بوجود الحيوانات الأخرى؟ عندما يمر حيوان من مكان ما، تبقى رائحته هناك لبعض الوقت، ونحن الدببة لدينا حاسة شم قوية جدًا تجعلنا نعرف من مرّ من هنا!',
+            'لدينا عادة نحن الدببة أن نترك علامات بمخالبنا على الأشجار أو نحك ظهورنا بها حتى تبقى رائحتنا عليها. بهذه الطريقة، لا نضيع طريق العودة أبدًا!',
+            'حان وقت ذهابي الآن، فقد أصبحت جائعًا جدًا! كان من الرائع التعرف عليك! إلى اللقاء!'
+],
+            en: [
+                'Hello! I am a bear cub! The baby of a brown bear! We brown bears are very furry and have round ears. Our eyes are also small, but we have a big and strong muzzle. When we are born, we have a white ring around our neck, but the closer we get to two years old, the color of the ring around our neck changes and becomes brown! That’s when we grow up; we must find food for ourselves and become independent.',
+                'We bears often walk on all fours, but sometimes we stand and walk on our two legs like you humans. I live in a forest in a mountain range! Our families are present all over the world! Like the Alborz mountain range in Iran. Polar bears, sloth bears, black bears, and even pandas are part of our family!',
+                'In winter, when it snows everywhere, we bears go to our dens and sleep for several months! The nest can be a stone cave or a hole in the mountain! When spring arrives, the weather warms up a bit, and the trees bloom, we slowly wake up.',
+                'Don’t think that we bears are always sleeping and lazy! Not! By the way, we love climbing and rock climbing! We climb high mountains and trees and run on rocks! We are very good at swimming and fishing.',
+                'Between us, I’m also very good at eating! There is almost no food that I do not like to eat. Forest fruits and mushrooms, insects under the stones of the forest, and sometimes animals smaller than us! But the tastiest of all, you know what? Honey!',
+                'We bears like honey very much, and we don’t feel the sting of bees at all. We are so furry and hairy that no matter how hard the bees try, their sting cannot reach our skin.',
+                'You must want to know how we bears, with such a large appetite, sleep for several months in the winter and do not get hungry! Well, in the fall season, we eat and treat ourselves! In winter, the fat of all this food and the warmth of our nest will keep our body warm and sleep well!',
+                'All of us bears were born in winter! When bear cubs are born, their eyes do not see well, and their ears do not heal! But until spring, they drink enough of their mother’s milk to strengthen their eyes and ears. When spring comes, the bear cubs come out of the cave and get to know the forest, river, and nature!',
+                'Did you know that we bears help a lot in the forest? When we eat forest fruits with their seeds, their seeds become ready to be planted in our stomachs. These ready seeds come out of our bodies when we poop and start growing; after a few years, they become big trees!',
+                'By planting these trees, we bears make the forest bigger, and many other animals like us can live in it.How do you think we feel the presence of other animals? When another animal passes by somewhere, its smell stays there for a while, and we bears, who have a powerful sense of smell, can tell if another animal has passed by or not!',
+                'We bears have a habit of marking trees with our nails or rubbing our backs against the tree so that our body odor remains on the tree. We never lose our way home like this!',
+                'It’s time for me to go because I’m so hungry! It was a pleasure getting to know you! Goodbye!'
+
+            ]
+        }
+    };
+
+    let lang = 'en';
+    let page = 0;
+    let isRepeat = false;
+    let playbackRates = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    let currentRateIndex = 2; // Starts at 1x
+
+    function renderStory() {
+        document.getElementById('storyTitle').textContent = storyData.title[lang];
+        document.getElementById('storyContent').textContent = storyData.pages[lang][page];
+        document.getElementById('storyImage').src = storyData.images[page];
+        document.getElementById('storyContent').setAttribute('lang', lang);
+        document.getElementById('pageIndicator').textContent = (page+1) + ' / ' + storyData.pages[lang].length;
+        document.getElementById('narration').src = storyData.narration[lang];
+        document.getElementById('interactEmoji').textContent = storyData.interactEmoji;
+        document.querySelectorAll('.story-nav-btn')[0].disabled = (page === 0);
+        document.querySelectorAll('.story-nav-btn')[1].disabled = (page === storyData.pages[lang].length-1);
+        
+        // Load the new audio
+        const audio = document.getElementById('narration');
+        audio.load();
+        updateAudioProgress();
+    }
+
+    function nextPage() {
+        if(page < storyData.pages[lang].length-1) { 
+            page++; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function prevPage() {
+        if(page > 0) { 
+            page--; 
+            renderStory(); 
+            stopAudio(); 
+        }
+    }
+
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        page = 0;
+        renderStory();
+        stopAudio();
+    }
+
+    function toggleAudio() {
+        const audio = document.getElementById('narration');
+        const btnText = document.getElementById('audioBtnText');
+        if (audio.paused) {
+            audio.play();
+            btnText.textContent = (lang === 'ar') ? 'إيقاف السرد' : 'Stop Narration';
+        } else {
+            audio.pause();
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        }
+        audio.onended = () => {
+            btnText.textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+        };
+    }
+
+    function stopAudio() {
+        const audio = document.getElementById('narration');
+        audio.pause();
+        audio.currentTime = 0;
+        document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+    }
+
+    function interactAction() {
+        const emoji = document.getElementById('interactEmoji');
+        emoji.style.transition = 'transform 0.4s cubic-bezier(.42,1.5,.58,1)';
+        emoji.style.transform = 'translateY(-18px) scale(1.3) rotate(-10deg)';
+        setTimeout(() => {
+            emoji.style.transform = '';
+        }, 400);
+    }
+
+    function addToFavorites(title, url) {
+        const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        const story = { title, url };
+
+        if (!favorites.some(fav => fav.title === title)) {
+            favorites.push(story);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            alert('The story has been added to favorites successfully!');
+        } else {
+            alert('The story is already in favorites.');
+        }
+    }
+
+    function updateAudioProgress() {
+        const audio = document.getElementById('narration');
+        const progressBar = document.getElementById('audioProgress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        
+        if (audio.duration) {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            progressBar.style.width = percent + '%';
+            
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+            durationEl.textContent = formatTime(audio.duration);
+        }
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function setupAudioControls() {
+        const audio = document.getElementById('narration');
+        const progressContainer = document.querySelector('.progress-container');
+        const repeatBtn = document.getElementById('repeatBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const speedBtn = document.getElementById('speedBtn');
+        
+        // Click to seek
+        progressContainer.addEventListener('click', (e) => {
+            const rect = progressContainer.getBoundingClientRect();
+            const pos = (e.pageX - rect.left) / rect.width;
+            audio.currentTime = pos * audio.duration;
+        });
+        
+        // Repeat toggle
+        repeatBtn.addEventListener('click', () => {
+            isRepeat = !isRepeat;
+            repeatBtn.classList.toggle('text-blue-600', isRepeat);
+            repeatBtn.classList.toggle('text-gray-700', !isRepeat);
+        });
+        
+        // Volume control
+        volumeBtn.addEventListener('click', () => {
+            volumeSlider.classList.toggle('hidden');
+        });
+        
+        volumeSlider.querySelector('input').addEventListener('input', (e) => {
+            audio.volume = e.target.value;
+            volumeBtn.innerHTML = e.target.value == 0 ? 
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>' :
+                '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 015.657-2.343" /></svg>';
+        });
+        
+        // Playback speed
+        speedBtn.addEventListener('click', () => {
+            currentRateIndex = (currentRateIndex + 1) % playbackRates.length;
+            const rate = playbackRates[currentRateIndex];
+            audio.playbackRate = rate;
+            speedBtn.innerHTML = `<span class="text-sm font-medium">${rate}x</span>`;
+        });
+        
+        // Update progress bar regularly
+        audio.addEventListener('timeupdate', updateAudioProgress);
+        
+        audio.addEventListener('ended', () => {
+            if (isRepeat) {
+                audio.currentTime = 0;
+                audio.play();
+            } else {
+                document.getElementById('audioBtnText').textContent = (lang === 'ar') ? 'تشغيل السرد' : 'Play Narration';
+            }
+        });
+        
+        audio.addEventListener('loadedmetadata', () => {
+            updateAudioProgress();
+        });
+    }
+
+    // Add scroll animation
+    const fadeIns = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    });
+    fadeIns.forEach((fadeIn) => {
+        observer.observe(fadeIn);
+    });
+
+    // Initialize the story and audio controls
+    document.addEventListener('DOMContentLoaded', () => {
+        renderStory();
+        setupAudioControls();
+    });
+</script>
+</body>
+</html>

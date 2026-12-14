@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Children's Stories</title>
+  <script src="index.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #FFDEE9, #B5FFFC);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-blue-50 font-sans">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-yellow-400 via-red-300 to-blue-400 p-6 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-white flex items-center space-x-2">
+        <span class="inline-block bg-white text-blue-500 px-4 py-2 rounded-full shadow-lg animate-bounce">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-green-500">
+            Children's Stories
+          </span>
+        </span>
+      </h1>`
+
+      <!-- Navigation -->
+       
+      <nav>
+        <ul class="flex space-x-6">
+          <li>
+            <a href="index.html" class="text-lg font-semibold text-white hover:underline hover:scale-110 transition-transform">
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="#categories" class="text-lg font-semibold text-white hover:underline hover:scale-110 transition-transform">
+              Stories<img src="https://cdn.pixabay.com/photo/2021/08/26/20/21/star-6577079_640.png" alt="Star" class="w-16 h-16 animate-spin-slow">
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto my-8">
+    <!-- Hero Section -->
+    <section class="relative text-center p-8 bg-gradient-to-r from-yellow-300 via-red-300 to-blue-300 rounded-lg shadow-lg overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-yellow-400 to-blue-400 opacity-50 animate-gradient-x"></div>
+      <div class="absolute -top-5 left-10">
+        <img src="https://cdn.pixabay.com/photo/2021/08/26/20/21/star-6577079_640.png" alt="Star" class="w-16 h-16 animate-spin-slow">
+      </div>
+      <div class="absolute -bottom-10 right-10">
+        <img src="https://cdn.pixabay.com/photo/2013/07/12/13/47/book-147292_640.png" alt="Open Book" class="w-20 h-20 animate-bounce">
+      </div>
+
+      <h2 class="text-4xl font-extrabold mb-4 text-white drop-shadow-lg animate-fade-in">
+        Welcome to the World of Children's Stories
+      </h2>
+      <p class="text-lg text-white font-medium drop-shadow-md animate-fade-in-delayed">
+        Discover fun and educational stories for children
+      </p>
+
+      <button class="mt-6 px-6 py-3 bg-green-500 text-white text-lg font-semibold rounded-full shadow-lg hover:bg-green-600 transition transform hover:scale-110">
+        <a href="#categories">Start Now</a>
+      </button>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="my-12">
+      <h2 class="text-2xl font-bold mb-6">Categories</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+ <a href="one.html" class="block bg-white rounded-lg shadow-md p-4 text-center hover:scale-105 transition-all duration-300 fade-in">
+  <img src="https://moonzia.com/wp-content/uploads/2025/03/I-am-Marie-Curie-min.jpg" alt="I am Marie Curie" class="mx-auto mb-4 w-full h-40 object-cover rounded-lg">
+  <h3 class="text-xl font-semibold mb-2 text-yellow-500">I am Marie Curie</h3>
+         <p class="text-sm text-gray-700 leading-relaxed">
+    <span class="block"><strong>Age:</strong> 7-9</span>
+    <span class="block"><strong>Length:</strong> Long</span>
+    <span class="block"><strong>Type:</strong>	Educational</span>
+    <span class="block"><strong>Genre:</strong> Biography</span>
+  </p>
+</a>
+
+<a href="histoires-enfants.html" class="block bg-white rounded-lg shadow-md p-4 text-center hover:scale-105 transition-all duration-300 fade-in">
+  <img src="https://moonzia.com/wp-content/uploads/2022/12/I-am-a-bear-cub-story.jpg" alt="I Am a Bear Cub!" class="w-full h-40 object-cover rounded-lg mb-4">
+  <h3 class="text-xl font-semibold mb-2 text-red-500">I Am a Bear Cub!</h3>
+  <p class="text-sm text-gray-700 leading-relaxed">
+    <span class="block"><strong>Age:</strong> 7-9</span>
+    <span class="block"><strong>Length:</strong> Medium</span>
+    <span class="block"><strong>Type:</strong> Educational</span>
+    <span class="block"><strong>Genre:</strong> Scientific</span>
+  </p>
+</a>
+
+
+        <a href="bedtime-stories.html" class="block bg-white rounded-lg shadow-md p-4 text-center hover:scale-105 transition-all duration-300 fade-in">
+          <img src="https://moonzia.com/wp-content/uploads/2023/07/ants-and-the-grasshopper-story.jpg" alt="The Ants and The Grasshopper" class="auto mb-4 w-full h-40 object-cover rounded-lg">
+          <h3 class="text-xl font-semibold mb-2 text-blue-500">The Ants and The Grasshopper</h3>
+         <p class="text-sm text-gray-700 leading-relaxed">
+    <span class="block"><strong>Age:</strong> 4-6, 7-9</span>
+    <span class="block"><strong>Length:</strong> Short</span>
+    <span class="block"><strong>Type:</strong>	Bedtime, Moral</span>
+    <span class="block"><strong>Genre:</strong> Fantasy, Fairy tale</span>
+  </p>
+        </a>
+
+        <a href="nos-petites-histoires.html" class="block bg-white rounded-lg shadow-md p-4 text-center hover:scale-105 transition-all duration-300 fade-in">
+          <img src="https://moonzia.com/wp-content/uploads/2024/02/Lily-the-bravest-girl-story-min.webp" alt="Lily, the Bravest Girl" class="auto mb-4 w-full h-40 object-cover rounded-lg">
+          <h3 class="text-xl font-semibold mb-2 text-green-500">Lily, the Bravest Girl</h3>
+         <p class="text-sm text-gray-700 leading-relaxed">
+    <span class="block"><strong>Age:</strong> 4-6, 7-9</span>
+    <span class="block"><strong>Length:</strong> Medium</span>
+    <span class="block"><strong>Type:</strong>	Moral</span>
+    <span class="block"><strong>Genre:</strong> Realistic</span>
+  </p>
+        </a>
+
+        <a href="magic-stories.html" class="block bg-white rounded-lg shadow-md p-4 text-center hover:scale-105 transition-all duration-300 fade-in">
+          <img src="https://moonzia.com/wp-content/uploads/2023/10/Im-a-baby-bat-stroy.jpg" alt="I’m a Baby Bat" class="auto mb-4 w-full h-40 object-cover rounded-lg">
+          <h3 class="text-xl font-semibold mb-2 text-yellow-600">I’m a Baby Bat</h3>
+         <p class="text-sm text-gray-700 leading-relaxed">
+    <span class="block"><strong>Age:</strong> 7-9</span>
+    <span class="block"><strong>Length:</strong> Medium</span>
+    <span class="block"><strong>Type:</strong>	Educational</span>
+    <span class="block"><strong>Genre:</strong> Fantasy, Scientific</span>
+  </p>
+        </a>
+
+        <a href="star-tales.html" class="block bg-white rounded-lg shadow-md p-4 text-center hover:scale-105 transition-all duration-300 fade-in">
+          <img src="https://moonzia.com/wp-content/uploads/2025/01/the-owl-and-the-grasshopper-min.jpg" alt="The Owl and the Grasshopper" class="auto mb-4 w-full h-40 object-cover rounded-lg">
+          <h3 class="text-xl font-semibold mb-2 text-blue-400">The Owl and the Grasshopper</h3>
+         <p class="text-sm text-gray-700 leading-relaxed">
+    <span class="block"><strong>Age:</strong> 4-6, 7-9</span>
+    <span class="block"><strong>Length:</strong> Short</span>
+    <span class="block"><strong>Type:</strong>	Bedtime, Moral</span>
+    <span class="block"><strong>Genre:</strong> Fantasy, Fairy tale</span>
+  </p>
+        </a>
+      </div>
+    </section>
+
+    <section id="favorites" class="my-12">
+      <h2 class="text-2xl font-bold mb-6">Favorite Stories</h2>
+      <div id="favorites-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Favorite stories will appear here -->
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="my-12">
+      <h2 class="text-2xl font-bold mb-6">Short Stories</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-white rounded-lg shadow-md p-4 hover:scale-105 transition-all duration-300">
+          <h3 class="text-xl font-semibold mb-2">The Hare and the Tortoise</h3>
+          <p class="text-sm text-gray-700">Once upon a time, there was a boastful hare and a slow tortoise...</p>
+          <a href="story1.html" class="mt-4 inline-block bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600">Read More</a>
+        </article>
+        <article class="bg-white rounded-lg shadow-md p-4 hover:scale-105 transition-all duration-300">
+          <h3 class="text-xl font-semibold mb-2">The Lion and the Mouse</h3>
+          <p class="text-sm text-gray-700">One day, a lion was caught in a hunter's net...</p>
+          <a href="story2.html" class="mt-4 inline-block bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600">Read More</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="comments-section" class="my-12 bg-white p-6 rounded-lg shadow-lg">
+      <h2 class="text-2xl font-bold mb-4">Share Your Comment</h2>
+      <form id="commentForm" class="space-y-4">
+        <div>
+          <label for="username" class="block text-lg font-medium text-gray-700">Username</label>
+          <input type="text" id="username" name="username" class="w-full border border-gray-300 p-2 rounded focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your name" required>
+        </div>
+        <div>
+          <label for="comment" class="block text-lg font-medium text-gray-700">Comment</label>
+          <textarea id="comment" name="comment" class="w-full border border-gray-300 p-2 rounded focus:ring-blue-500 focus:border-blue-500" 
+          rows="4" placeholder="Write your comment here..." required></textarea>
+        </div>
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Submit</button>
+      </form>
+
+      <div id="commentsList" class="mt-6 space-y-4">
+        <h3 class="text-xl font-bold">Comments</h3>
+        <!-- Comments will be displayed here -->
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="bg-blue-500 text-white p-4">
+    <div class="container mx-auto text-center">
+      <p>© 2025 Children's Stories. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
